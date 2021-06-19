@@ -19,6 +19,31 @@ REST APIおよびモバイルバックエンドをホストするための HTTP 
 #### インスタンス間でディレクトリをマウントして共有したい
 `WEBSITES_ENABLE_APP_SERVICE_STORAGE` をtrueに設定する。
 
+#### デプロイメント時のプロセスをカスタマイズしたい
+リポジトリのルートに `.deployment` という名前と内容のファイルを追加する
+https://github.com/projectkudu/kudu/wiki/Custom-Deployment-Script
+
+#### Web Appにアップロードした証明書をWeb App上のコードで使用したい
+`WEBSITE_LOAD_CERTIFICATES` で読み込み可能
+https://docs.microsoft.com/ja-jp/azure/app-service/configure-ssl-certificate-in-code
+
+## CLI
+#### GitHub からのデプロイで App Service アプリを作成する
+```
+# Create a resource group.
+az group create --location westeurope --name myResourceGroup
+
+# Create an App Service plan in `FREE` tier.
+az appservice plan create --name $webappname --resource-group myResourceGroup --sku FREE
+
+# Create a web app.
+az webapp create --name $webappname --resource-group myResourceGroup --plan $webappname
+
+# Deploy code from a public GitHub repository. 
+az webapp deployment source config --name $webappname --resource-group myResourceGroup \
+--repo-url $gitrepo --branch master --manual-integration
+```
+
 # Azure Resource Manager(ARM) テンプレート
 ## 概要
 インフラストラクチャの手法をJSONで定義する。
