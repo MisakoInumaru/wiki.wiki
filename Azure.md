@@ -1,7 +1,11 @@
 # Azure Web App
 ## 概要
 REST APIおよびモバイルバックエンドをホストするための HTTP ベースのサービス。
+
 ## App Service プラン
+CPU,Mem,Storageなどを共有するリソースのこと
+
+## 価格レベル
 ### Free, Shared
 他のユーザのアプリと同じ Azure VM 上でアプリを実行する。  
 リソースはスケールアウトできない。
@@ -26,6 +30,12 @@ https://github.com/projectkudu/kudu/wiki/Custom-Deployment-Script
 #### Web Appにアップロードした証明書をWeb App上のコードで使用したい
 `WEBSITE_LOAD_CERTIFICATES` で読み込み可能
 https://docs.microsoft.com/ja-jp/azure/app-service/configure-ssl-certificate-in-code
+
+#### オートスケールしたい
+デフォルトでは手動でしかスケールしない。
+オートスケールしたい場合は　Basic以上のレベルで設定が可能。
+
+https://docs.microsoft.com/ja-jp/learn/modules/app-service-autoscale-rules/6-autoscale-a-web-app
 
 ## CLI
 #### GitHub からのデプロイで App Service アプリを作成する
