@@ -1,5 +1,23 @@
+## 用語
+#### インベントリ
+実行対象のホストを示す
+
+#### ロール
+ホストに対する操作
+
+#### Playbook
+インベントリとロールの組み合わせ
+
+## Playbook
 #### block
 複数のタスクを一つにまとめる
+
+#### changed_when
+特定のタスクが `changed` になる条件を定義する。  
+shell　や　commond　を使用した場合は必ず `changed` になる。  
+false や no を設定することで `changed` になることを回避できる。  
+何も変更を加えないコマンドを実行する場合は、false や no することが望ましい。  
+https://dekitakotono.blogspot.com/2019/05/changedwhen.html
 
 #### file
 ファイルやディレクトリの作成、属性の設定を行う  
@@ -10,6 +28,7 @@ https://docs.ansible.com/ansible/latest/collections/ansible/builtin/file_module.
   * absent: ディレクトリの場合は再帰的に削除、シンボリックリンクはリンクを削除する
   * directory: 中間ディレクトリが存在しない場合は作成する
   * link: シンボリックリンクを作成または変更する
+  * recurse: ディレクトリを再帰的に設定(state=directory時)
 
 #### ignore_errors
 エラーが発生しても無視する
