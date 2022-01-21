@@ -25,7 +25,7 @@ https://docs.ansible.com/ansible/2.9_ja/modules/meta_module.html
 #### notify
 handlersで定義したタスクを自動で実行する
 
-##### register
+#### register
 結果を格納する  
 プロパティを使用して、結果を確認することができる  
 https://qiita.com/tiibun/items/02897ef788d21f3f05e0
